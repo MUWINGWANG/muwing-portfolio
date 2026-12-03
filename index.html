@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/home.css" />
   <link rel="stylesheet" href="assets/rem-cover.css" />
+  <link rel="stylesheet" href="assets/pubs.css" />
   <script>
     (function () {
       var root = document.documentElement, nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, inside = false;
@@ -26,7 +27,7 @@
     <p class="preloader-title" data-preloader-title>muwing portfolio ’26</p>
     <p class="preloader-counter" data-preloader-counter>000</p>
   </div>
-  <a class="skip" href="#name">跳到主要内容</a>
+  <a class="skip" href="#about">跳到主要内容</a>
   <div class="stage" id="top">
   <header class="site-header" aria-label="页眉">
     <div class="header-cell header-identity">
@@ -46,6 +47,7 @@
       <p class="header-label">selected work</p>
       <a href="https://alice.fans/" target="_blank" rel="noopener">Alice Agent</a>
       <a href="#rem-lab">REM Lab</a>
+      <a href="#research">Publications</a>
       <a href="https://github.com/MUWINGWANG">More on GitHub</a>
     </div>
     <nav class="header-cell header-contact" aria-label="联系与社交链接">
@@ -55,14 +57,13 @@
     </nav>
   </header>
   <main id="main" class="hero" aria-labelledby="name">
-    <h1 id="name" lang="en">Why, sometimes I’ve believed<br />as many as <em>six impossible</em><br />things before <em>breakfast.</em></h1>
-    <p class="hero-attribution" lang="en">— Lewis Carroll, <a href="https://www.gutenberg.org/files/12/12-h/12-h.htm#link2HCH0005" target="_blank" rel="noopener"><cite>Through the Looking-Glass</cite>, Chapter V ↗</a></p>
+    <h1 id="name" class="sr-only">Muwing · AI Full-Stack Developer</h1>
     <section class="personal-bio" id="about" aria-labelledby="bio-title">
       <h2 id="bio-title" class="work-label">profile</h2>
       <div class="personal-bio-copy">
         <p class="personal-bio-lead">Muwing，AI Agent 全栈开发者，米羊科技（上海）Alice 团队成员，REM Lab（Resonance · Embodiment · Musicality）研究协作者。主要从事 AI Agent 产品、智能应用系统与生成式视觉的研究与开发。</p>
-        <p>在应用开发方面，围绕真实用户场景开展产品设计与系统建设，参与桌面 AI 助理 Alice 的前后端开发、系统集成、评测与发布。负责八字房间、云端同步与备份、每日糖豆与画廊等功能从需求到上线，并参与模型网关与运营后台的稳定性建设，累计提交 800 余次。</p>
-        <p>在独立研究方面，以第一作者完成论文 <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener">Synthetic Triangulation Matting for Translucent Color-Key Assets</a>（arXiv:2612.02063），用图像编辑模型生成换底视图，解决半透明素材的单屏抠图问题，并落地为 Alice 的半透明抠图工具。同时参与 REM Lab 的研究与开发，参与 Live2D 角色建模与动态表达方向的素材构建与实验验证。</p>
+        <p>在应用开发方面，参与桌面 AI 助理 Alice 的全栈开发，负责前端交互、后端服务与数据同步等模块的设计、实现与上线，并参与模型网关与线上稳定性建设。</p>
+        <p>在研究方面，围绕生成式图像的后处理与质量修复开展工作，已发布两篇 arXiv 论文，详见下方 <a href="#research">publications</a>。同时参与 REM Lab 的研究与开发，参与 Live2D 角色建模与动态表达方向的素材构建与实验验证。</p>
         <p>目前就读于天津大学，课题组方向为电磁层析成像（EMT），参与 8 线圈 EMT 系统的 FPGA 硬件与信号链路开发。欢迎围绕 AI Agent 产品、生成式视觉与工程落地开展交流与合作，联系邮箱 <a href="mailto:muwingwong@163.com">muwingwong@163.com</a>。</p>
       </div>
     </section>
@@ -88,7 +89,7 @@
         <dl class="work-facts">
           <div><dt>company</dt><dd>米羊科技（上海）有限公司</dd></div>
           <div><dt>team</dt><dd>Alice 团队</dd></div>
-          <div><dt>role</dt><dd>AI 全栈工程师<span>八字房间、云端同步与备份、每日糖豆与画廊、模型网关</span></dd></div>
+          <div><dt>role</dt><dd>AI 全栈工程师<span>前端交互、后端服务、数据同步与模型网关</span></dd></div>
         </dl>
         <span class="work-more">View project ↗</span>
       </div>
@@ -127,6 +128,47 @@
       </div>
     </a><!-- /lab-item -->
     <a class="work-github" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">More projects on GitHub <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="edu pubs" id="research" aria-labelledby="research-title">
+    <h2 id="research-title" class="work-label">publications</h2>
+    <ul class="pub-list">
+      <li class="pub-card" data-reveal>
+        <a class="pub-thumb" href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/papers/stm-teaser.jpg" alt="" width="1400" height="493" loading="lazy" />
+        </a>
+        <div class="pub-body">
+          <h3><a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" lang="en">Synthetic Triangulation Matting for Translucent Color-Key Assets</a></h3>
+          <p class="pub-venue"><span>arXiv preprint, 2026</span><span>第一作者</span></p>
+          <p class="pub-authors" lang="en"><b>Muting Wang</b>, Yicheng Xu, Jiayin Chen</p>
+          <p class="pub-sum">用图像编辑模型生成两张换底视图，联合求解前景与透明度，解决薄纱、玻璃等半透明素材的单屏抠图问题。</p>
+          <p class="pub-links">
+            <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.02063" target="_blank" rel="noopener">PDF</a>
+            <a href="https://miyang-ai.github.io/synthetic-triangulation-matting/" target="_blank" rel="noopener">Project Page</a>
+            <a href="https://github.com/miyang-ai/synthetic-triangulation-matting" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+      </li>
+      <li class="pub-card" data-reveal>
+        <a class="pub-thumb pub-compare" href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/papers/ripple-before.jpg" alt="" width="960" height="540" loading="lazy" />
+          <img src="assets/papers/ripple-after.jpg" alt="" width="960" height="540" loading="lazy" />
+          <span>before</span><span>after</span>
+        </a>
+        <div class="pub-body">
+          <h3><a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" lang="en">Mi-Ripple: Restoring Images Degraded by Iterative AI Editing</a></h3>
+          <p class="pub-venue"><span>arXiv preprint, 2026</span></p>
+          <p class="pub-authors" lang="en">Jiayin Chen, Yicheng Xu, <b>Muting Wang</b></p>
+          <p class="pub-sum">针对 AI 图片多轮编辑后出现的网格与颗粒状“数字波纹”，先诊断伪影类型，再做选择性频域滤除或参考图重生成。</p>
+          <p class="pub-links">
+            <a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/pdf/2609.11317" target="_blank" rel="noopener">PDF</a>
+            <a href="https://lab.miyang.cn/ripple/" target="_blank" rel="noopener">Demo</a>
+            <a href="https://github.com/miyang-ai/Mi-Ripple" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+      </li>
+    </ul>
   </section>
   <section class="edu contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="work-label">contact</h2>
