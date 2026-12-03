@@ -22,9 +22,12 @@
 .pub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.625,.05,0,1)}
 .pub-card:hover .pub-thumb img{transform:scale(1.03)}
 
-/* Before / after: two frames of the same scene, the second one shown on the right half only. */
+/* REM Lab cover: one flat square picture (labels included), shown whole — no zoom or scroll drift. */
+.work-asset.lab-flat{align-self:flex-start;background:#f6f4ed}
+.work-asset.lab-flat img{transform:none;will-change:auto}
+
+/* Before / after: one picture, left half before and right half after, with a divider and two labels on top. */
 .pub-compare img{object-fit:cover}
-.pub-compare img+img{clip-path:inset(0 0 0 50%)}
 .pub-compare::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#fff}
 .pub-compare span{position:absolute;bottom:8px;z-index:1;padding:2px 7px;background:rgba(32,32,32,.72);color:#fff;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:.02em}
 .pub-compare span:first-of-type{left:8px}
