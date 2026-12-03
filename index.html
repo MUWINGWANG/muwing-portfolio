@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muwing · AI Full-Stack Developer</title>
+  <meta name="description" content="Muwing，AI Agent 全栈开发者，米羊科技 Alice 团队成员，专注于 AI Agent 产品、全栈开发、生成式视觉与部署。" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/rem-cover.css" />
+  <script>
+    (function () {
+      var root = document.documentElement, nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, inside = false;
+      try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin && (!nav || nav.type === 'navigate'); } catch (e) {}
+      var seen = false, force = /[?&]intro\b/.test(location.search);
+      try { seen = sessionStorage.getItem('intro-seen') === '1'; sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+      if (!force && (seen || (nav && nav.type !== 'navigate') || inside || matchMedia('(prefers-reduced-motion: reduce)').matches)) { root.classList.add('returning'); history.scrollRestoration = 'auto'; return; }
+      history.scrollRestoration = 'manual'; root.classList.add('intro');
+      setTimeout(function () { if (!window.__intro) { root.classList.remove('intro'); history.scrollRestoration = 'auto'; } }, 3000);
+    })();
+  </script>
+</head>
+<body>
+  <div class="preloader" data-preloader aria-hidden="true">
+    <p class="preloader-title" data-preloader-title>muwing portfolio ’26</p>
+    <p class="preloader-counter" data-preloader-counter>000</p>
+  </div>
+  <a class="skip" href="#name">跳到主要内容</a>
+  <div class="stage" id="top">
+  <header class="site-header" aria-label="页眉">
+    <div class="header-cell header-identity">
+      <a class="site-name" href="index.html" aria-label="Muwing 个人主页">Muwing</a>
+      <p>AI full-stack developer<br /><em>&amp; Alice builder</em></p>
+    </div>
+    <div class="header-cell header-specialities">
+      <p class="header-label">specialities</p>
+      <ul>
+        <li>AI agent products</li>
+        <li>full-stack development</li>
+        <li>generative imaging</li>
+        <li>cloud sync &amp; deployment</li>
+      </ul>
+    </div>
+    <div class="header-cell header-work">
+      <p class="header-label">selected work</p>
+      <a href="https://alice.fans/" target="_blank" rel="noopener">Alice Agent</a>
+      <a href="#rem-lab">REM Lab</a>
+      <a href="https://github.com/MUWINGWANG">More on GitHub</a>
+    </div>
+    <nav class="header-cell header-contact" aria-label="联系与社交链接">
+      <p class="header-label">contact me</p>
+      <a href="mailto:muwingwong@163.com">Email</a>
+      <a href="https://github.com/MUWINGWANG">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="hero" aria-labelledby="name">
+    <h1 id="name" lang="en">Why, sometimes I’ve believed<br />as many as <em>six impossible</em><br />things before <em>breakfast.</em></h1>
+    <p class="hero-attribution" lang="en">— Lewis Carroll, <a href="https://www.gutenberg.org/files/12/12-h/12-h.htm#link2HCH0005" target="_blank" rel="noopener"><cite>Through the Looking-Glass</cite>, Chapter V ↗</a></p>
+    <section class="personal-bio" id="about" aria-labelledby="bio-title">
+      <h2 id="bio-title" class="work-label">profile</h2>
+      <div class="personal-bio-copy">
+        <p class="personal-bio-lead">Muwing，AI Agent 全栈开发者，米羊科技（上海）Alice 团队成员，REM Lab（Resonance · Embodiment · Musicality）研究协作者。主要从事 AI Agent 产品、智能应用系统与生成式视觉的研究与开发。</p>
+        <p>在应用开发方面，围绕真实用户场景开展产品设计与系统建设，参与桌面 AI 助理 Alice 的前后端开发、系统集成、评测与发布。负责八字房间、云端同步与备份、每日糖豆与画廊等功能从需求到上线，并参与模型网关与运营后台的稳定性建设，累计提交 800 余次。</p>
+        <p>在独立研究方面，以第一作者完成论文 <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener">Synthetic Triangulation Matting for Translucent Color-Key Assets</a>（arXiv:2612.02063），用图像编辑模型生成换底视图，解决半透明素材的单屏抠图问题，并落地为 Alice 的半透明抠图工具。同时参与 REM Lab 的研究与开发，参与 Live2D 角色建模与动态表达方向的素材构建与实验验证。</p>
+        <p>目前就读于天津大学，课题组方向为电磁层析成像（EMT），参与 8 线圈 EMT 系统的 FPGA 硬件与信号链路开发。欢迎围绕 AI Agent 产品、生成式视觉与工程落地开展交流与合作，联系邮箱 <a href="mailto:muwingwong@163.com">muwingwong@163.com</a>。</p>
+      </div>
+    </section>
+  </main>
+  </div>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-title" data-reveal>
+      <h2 id="work-title" class="work-label">selected work</h2>
+      <p class="work-lead" lang="en" data-reveal-chars><em>AI products</em> that people live with, from <em>research</em> and engineering to deployment.</p>
+    </div>
+    <a class="work-item" href="https://alice.fans/" target="_blank" rel="noopener" data-reveal>
+      <div class="work-asset">
+        <img src="https://img.alice.fans/illustrations/life_wide/life_study_work.jpg" alt="Alice 坐在窗边书桌前用笔记本电脑工作，窗外是城市与江景。" loading="lazy" data-parallax />
+      </div>
+      <div class="work-meta">
+        <span class="work-year"><time datetime="2026-08">2026.08</time> – 至今</span>
+        <h3>Alice 桌面 Agent</h3>
+        <p class="work-desc">具有长期记忆、人格连续性与本机执行能力的桌面 AI 助理，把任务协作、生活陪伴与本机执行做成一个持续可用的产品。</p>
+        <ul class="work-points">
+          <li><b>正式上线</b>macOS、Windows 与 Web 多端发布，持续迭代至 v1.3</li>
+          <li><b>真实用户</b>通过许愿池收集用户想法，按版本交付并回复反馈</li>
+        </ul>
+        <dl class="work-facts">
+          <div><dt>company</dt><dd>米羊科技（上海）有限公司</dd></div>
+          <div><dt>team</dt><dd>Alice 团队</dd></div>
+          <div><dt>role</dt><dd>AI 全栈工程师<span>八字房间、云端同步与备份、每日糖豆与画廊、模型网关</span></dd></div>
+        </dl>
+        <span class="work-more">View project ↗</span>
+      </div>
+    </a><!-- /work-item -->
+    <a class="work-item work-lab" id="rem-lab" href="https://furinaaa-cancan.github.io/cancan-portfolio/projects/rem-lab/index.html" target="_blank" rel="noopener" data-reveal>
+      <div class="work-asset lab-cover lab-art" role="img" aria-label="REM Lab：冬装蕾姆手持横屏手机，屏幕右下角展示小蕾姆直播形象、戴耳机的角色语音交流、四人演唱场景的三段斜切拼贴">
+        <div class="lab-art-motion">
+          <div class="lab-art-brand">REM <i>Lab</i><span>CHARACTER · VOICE · EXPRESSION</span></div>
+          <div class="lab-art-label"><span>01 / EMBODIMENT</span><strong>Live2D</strong><small>纯 AI 制作 · 角色动态表达</small></div>
+          <img class="lab-embodiment-scene" src="assets/rem-cover/embodiment-stage-v10.png" alt="" width="1983" height="793" loading="lazy" />
+          <img class="lab-model-character" src="assets/rem-cover/rem-holding-phone-v13.png" alt="" width="1254" height="1254" loading="lazy" />
+        </div>
+        <div class="lab-art-voice">
+          <img class="lab-art-voice-scene" src="assets/rem-cover/voice-conversation-v10.png" alt="" width="1983" height="793" loading="lazy" />
+          <img class="lab-voice-character" src="assets/rem-cover/voice-listening-original.png" alt="" width="1254" height="1254" loading="lazy" />
+          <div class="lab-art-label"><span>02 / RESONANCE</span><strong>AI 语音</strong><small>角色声音 · 倾听与交流</small></div>
+        </div>
+        <div class="lab-art-singing"><img src="assets/rem-cover/singing-stage-original-no-title.svg" alt="" width="1920" height="1080" loading="lazy" /><div class="lab-art-label"><span>03 / MUSICALITY</span><strong>AI 翻唱</strong><small>音色转换 · 歌声表达</small></div></div>
+      </div>
+      <div class="work-meta">
+        <span class="work-year"><time datetime="2026-08">2026.08</time> – 至今</span>
+        <h3>REM Lab</h3>
+        <p class="work-lab-name">Resonance · Embodiment · Musicality</p>
+        <p class="work-desc">角色智能与多模态表达实验室，聚焦虚拟角色的动态表现、声音生成与音乐表达，把自由探索做成可运行、可复现的作品。</p>
+        <ul class="work-points">
+          <li><b>Live2D · 纯 AI 制作</b>用 Codex 从零完成原画、建模与动态表达</li>
+          <li><b>AI 语音</b>角色语音合成与多语言表达</li>
+          <li><b>AI 翻唱</b>音色转换、逐句修整与混音评测</li>
+        </ul>
+        <dl class="work-facts">
+          <div><dt>team</dt><dd>Glass Bead Academy · 独立课题组</dd></div>
+          <div><dt>role</dt><dd>研究协作者（Collaborator）<span>参与 Live2D 角色建模与动态表达方向的素材构建、实验验证与作品制作</span></dd></div>
+          <div><dt>lead</dt><dd>Cancan · 课题组组长（PI）<span>课题组现招募实习生、研究生及研究协作者，研究方向由兴趣驱动。</span></dd></div>
+        </dl>
+        <span class="work-more">查看课题组与招生简章 ↗</span>
+      </div>
+    </a><!-- /lab-item -->
+    <a class="work-github" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">More projects on GitHub <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="edu contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="work-label">contact</h2>
+    <div class="contact-body" data-reveal>
+      <p class="contact-lead">欢迎围绕 AI Agent 产品、生成式视觉与工程落地交流合作，欢迎邮件联系。</p>
+      <a class="contact-mail" href="mailto:muwingwong@163.com">muwingwong@163.com <span aria-hidden="true">↗</span></a>
+      <dl class="contact-list">
+        <div><dt>GitHub</dt><dd><a href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">github.com/MUWINGWANG <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Alice</dt><dd><a href="https://alice.fans/" target="_blank" rel="noopener">alice.fans <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>所在地</dt><dd>上海 · 天津</dd></div>
+      </dl>
+    </div>
+  </section>
+  <footer class="site-footer wrap"><span>© 2026 Muwing</span><a href="https://github.com/MUWINGWANG">MUWINGWANG <span aria-hidden="true">↗</span></a><a href="#top">回到顶部 ↑</a></footer>
+  <script src="assets/intro.js"></script>
+  <script src="assets/work.js"></script>
+</body>
+</html>
