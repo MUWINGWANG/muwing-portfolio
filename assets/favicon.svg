@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f1815"/><text x="32" y="43" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#e8b4a0">M</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="#fff" stroke="#151515" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12.5" cy="13" r="6.2"/>
+    <circle cx="51.5" cy="13" r="6.2"/>
+    <path d="M32 9C47.5 9 61 21.5 61 38.5 61 51 49.5 57 32 57S3 51 3 38.5C3 21.5 16.500 9 32 9Z"/>
+  </g>
+  <ellipse cx="16.800" cy="31.500" rx="7.600" ry="5.400" fill="#f8a27e" opacity=".88"/>
+  <ellipse cx="47.200" cy="31.500" rx="7.600" ry="5.400" fill="#f8a27e" opacity=".88"/>
+  <g fill="none" stroke="#151515" stroke-width="1.700" stroke-linecap="round">
+    <path d="M14.200 29.600l-1 3.600M17.300 29.300l-.800 3.600M20.300 29.600l-.500 2.800"/>
+    <path d="M44.300 29.600l-.800 3.600M47.400 29.300l-.500 3.600M50.400 29.500l-.200 3"/>
+  </g>
+  <ellipse cx="26" cy="24.500" rx="2.100" ry="1.800" fill="#151515"/>
+  <ellipse cx="38.500" cy="25" rx="2.100" ry="1.800" fill="#151515"/>
+  <path d="M29.800 31.400h4.800l-2.400 2.700z" fill="#151515" stroke="#151515" stroke-width="1.800" stroke-linejoin="round"/>
+  <path d="M29.600 38.600c0 3.600 1.200 5.600 2.700 5.600s2.700-2 2.700-5.600" fill="#fff" stroke="#151515" stroke-width="2.100" stroke-linejoin="round"/>
+  <path d="M24.600 36.200c1.700 3.800 5.800 3.900 7.700.400 1.900 3.500 6 3.400 7.700-.400" fill="none" stroke="#151515" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

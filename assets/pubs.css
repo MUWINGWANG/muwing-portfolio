@@ -7,6 +7,11 @@
   .personal-bio{margin-top:clamp(64px,7vw,120px)}
 }
 
+/* Alice card: the row itself is not a link (it holds two destinations), so the trial button can sit inside it. */
+.work-try{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;margin-top:8px;padding:.5em 1em .5em .85em;border-radius:99px;background:var(--ink);color:#fff;font-size:clamp(13px,1.1vw,15px);font-weight:600;line-height:1.2;letter-spacing:0;transition:background .25s,transform .3s cubic-bezier(.625,.05,0,1)}
+.work-try:hover{background:#000;color:#fff;transform:translateY(-1px)}
+.work-try svg{flex:none}
+
 /* Publications: same label column as selected work, then one hairline row per paper —
    figure on the left; title, venue, authors, one-line summary and links on the right. */
 .pub-list{margin:0;padding:0;list-style:none;border-bottom:1px solid #d9d9d9}
