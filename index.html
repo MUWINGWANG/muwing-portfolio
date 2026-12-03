@@ -12,6 +12,19 @@
   <link rel="stylesheet" href="assets/rem-cover.css" />
   <link rel="stylesheet" href="assets/pubs.css" />
   <script>
+    // Some mobile networks drop the connection to this host mid-transfer; a failed image is requested again
+    // (up to three more times, a little later each time) instead of staying broken.
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      var n = +(img.dataset.retry || 0);
+      if (n >= 3) return;
+      img.dataset.retry = n + 1;
+      var base = img.dataset.src || (img.dataset.src = img.getAttribute('src'));
+      setTimeout(function () { img.src = base + (base.indexOf('?') < 0 ? '?' : '&') + 'r=' + (n + 1); }, 600 * (n + 1));
+    }, true);
+  </script>
+  <script>
     (function () {
       var root = document.documentElement, nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, inside = false;
       try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin && (!nav || nav.type === 'navigate'); } catch (e) {}
@@ -70,6 +83,47 @@
     </section>
   </main>
   </div>
+  <section class="edu pubs" id="research" aria-labelledby="research-title">
+    <h2 id="research-title" class="work-label">publications</h2>
+    <ul class="pub-list">
+      <li class="pub-card" data-reveal>
+        <a class="pub-thumb" href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/papers/stm-teaser.webp" alt="" width="1000" height="352" loading="lazy" />
+        </a>
+        <div class="pub-body">
+          <h3><a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" lang="en">Synthetic Triangulation Matting for Translucent Color-Key Assets</a></h3>
+          <p class="pub-venue"><span>arXiv preprint, 2026</span><span>第一作者</span></p>
+          <p class="pub-authors" lang="en"><b>Muting Wang</b>, Yicheng Xu, Jiayin Chen</p>
+          <p class="pub-sum">用图像编辑模型生成两张换底视图，联合求解前景与透明度，解决薄纱、玻璃等半透明素材的单屏抠图问题。</p>
+          <p class="pub-links">
+            <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.02063" target="_blank" rel="noopener">PDF</a>
+            <a href="https://miyang-ai.github.io/synthetic-triangulation-matting/" target="_blank" rel="noopener">Project Page</a>
+            <a href="https://github.com/miyang-ai/synthetic-triangulation-matting" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+      </li>
+      <li class="pub-card" data-reveal>
+        <a class="pub-thumb pub-compare" href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/papers/ripple-before.webp" alt="" width="720" height="405" loading="lazy" />
+          <img src="assets/papers/ripple-after.webp" alt="" width="720" height="405" loading="lazy" />
+          <span>before</span><span>after</span>
+        </a>
+        <div class="pub-body">
+          <h3><a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" lang="en">Mi-Ripple: Restoring Images Degraded by Iterative AI Editing</a></h3>
+          <p class="pub-venue"><span>arXiv preprint, 2026</span></p>
+          <p class="pub-authors" lang="en">Jiayin Chen, Yicheng Xu, <b>Muting Wang</b></p>
+          <p class="pub-sum">针对 AI 图片多轮编辑后出现的网格与颗粒状“数字波纹”，先诊断伪影类型，再做选择性频域滤除或参考图重生成。</p>
+          <p class="pub-links">
+            <a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/pdf/2609.11317" target="_blank" rel="noopener">PDF</a>
+            <a href="https://lab.miyang.cn/ripple/" target="_blank" rel="noopener">Demo</a>
+            <a href="https://github.com/miyang-ai/Mi-Ripple" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-title" data-reveal>
       <h2 id="work-title" class="work-label">selected work</h2>
@@ -85,7 +139,7 @@
         <p class="work-desc">活在真实时间线里的 AI 朋友。她有自己的日子，也把你放在心上；闲时陪你说话，有事时也能帮你办妥。</p>
         <ul class="work-points">
           <li><b>正式上线</b>已迭代 180+ 个版本，桌面端、Android 与 Web 多端可用
-            <a class="work-try" href="https://alice.fans/app/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>点击试用</a></li>
+            <a class="work-try" href="https://alice.fans/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>点击试用</a></li>
           <li><b>懂你</b>记住你的偏好、边界、在意的人和正在经历的事，用得越久越懂你</li>
           <li><b>有自己的生活</b>朋友圈、衣柜、旅行手账与信箱，都跟着真实时间走</li>
           <li><b>能帮你做事</b>写小说、画图、做歌，说一句，她会叫上擅长的朋友帮你做好</li>
@@ -104,14 +158,14 @@
           <div class="lab-art-brand">REM <i>Lab</i><span>CHARACTER · VOICE · EXPRESSION</span></div>
           <div class="lab-art-label"><span>01 / EMBODIMENT</span><strong>Live2D</strong><small>纯 AI 制作 · 角色动态表达</small></div>
           <img class="lab-embodiment-scene" src="assets/rem-cover/embodiment-stage.webp" alt="" width="1983" height="793" loading="lazy" />
-          <img class="lab-model-character" src="assets/rem-cover/rem-holding-phone.webp" alt="" width="1254" height="1254" loading="lazy" />
+          <img class="lab-model-character" src="assets/rem-cover/rem-holding-phone.webp" alt="" width="640" height="640" loading="lazy" />
         </div>
         <div class="lab-art-voice">
           <img class="lab-art-voice-scene" src="assets/rem-cover/voice-conversation.webp" alt="" width="1983" height="793" loading="lazy" />
-          <img class="lab-voice-character" src="assets/rem-cover/voice-listening.webp" alt="" width="1254" height="1254" loading="lazy" />
+          <img class="lab-voice-character" src="assets/rem-cover/voice-listening.webp" alt="" width="560" height="560" loading="lazy" />
           <div class="lab-art-label"><span>02 / RESONANCE</span><strong>AI 语音</strong><small>角色声音 · 倾听与交流</small></div>
         </div>
-        <div class="lab-art-singing"><img src="assets/rem-cover/singing-stage.webp" alt="" width="1920" height="1080" loading="lazy" /><div class="lab-art-label"><span>03 / MUSICALITY</span><strong>AI 翻唱</strong><small>音色转换 · 歌声表达</small></div></div>
+        <div class="lab-art-singing"><img src="assets/rem-cover/singing-stage.webp" alt="" width="1200" height="675" loading="lazy" /><div class="lab-art-label"><span>03 / MUSICALITY</span><strong>AI 翻唱</strong><small>音色转换 · 歌声表达</small></div></div>
       </div>
       <div class="work-meta">
         <span class="work-year"><time datetime="2026-08">2026.08</time> – 至今</span>
@@ -132,47 +186,6 @@
       </div>
     </a><!-- /lab-item -->
     <a class="work-github" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">More projects on GitHub <span aria-hidden="true">↗</span></a>
-  </section>
-  <section class="edu pubs" id="research" aria-labelledby="research-title">
-    <h2 id="research-title" class="work-label">publications</h2>
-    <ul class="pub-list">
-      <li class="pub-card" data-reveal>
-        <a class="pub-thumb" href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="assets/papers/stm-teaser.jpg" alt="" width="1400" height="493" loading="lazy" />
-        </a>
-        <div class="pub-body">
-          <h3><a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" lang="en">Synthetic Triangulation Matting for Translucent Color-Key Assets</a></h3>
-          <p class="pub-venue"><span>arXiv preprint, 2026</span><span>第一作者</span></p>
-          <p class="pub-authors" lang="en"><b>Muting Wang</b>, Yicheng Xu, Jiayin Chen</p>
-          <p class="pub-sum">用图像编辑模型生成两张换底视图，联合求解前景与透明度，解决薄纱、玻璃等半透明素材的单屏抠图问题。</p>
-          <p class="pub-links">
-            <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://arxiv.org/pdf/2612.02063" target="_blank" rel="noopener">PDF</a>
-            <a href="https://miyang-ai.github.io/synthetic-triangulation-matting/" target="_blank" rel="noopener">Project Page</a>
-            <a href="https://github.com/miyang-ai/synthetic-triangulation-matting" target="_blank" rel="noopener">Code</a>
-          </p>
-        </div>
-      </li>
-      <li class="pub-card" data-reveal>
-        <a class="pub-thumb pub-compare" href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="assets/papers/ripple-before.jpg" alt="" width="960" height="540" loading="lazy" />
-          <img src="assets/papers/ripple-after.jpg" alt="" width="960" height="540" loading="lazy" />
-          <span>before</span><span>after</span>
-        </a>
-        <div class="pub-body">
-          <h3><a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" lang="en">Mi-Ripple: Restoring Images Degraded by Iterative AI Editing</a></h3>
-          <p class="pub-venue"><span>arXiv preprint, 2026</span></p>
-          <p class="pub-authors" lang="en">Jiayin Chen, Yicheng Xu, <b>Muting Wang</b></p>
-          <p class="pub-sum">针对 AI 图片多轮编辑后出现的网格与颗粒状“数字波纹”，先诊断伪影类型，再做选择性频域滤除或参考图重生成。</p>
-          <p class="pub-links">
-            <a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://arxiv.org/pdf/2609.11317" target="_blank" rel="noopener">PDF</a>
-            <a href="https://lab.miyang.cn/ripple/" target="_blank" rel="noopener">Demo</a>
-            <a href="https://github.com/miyang-ai/Mi-Ripple" target="_blank" rel="noopener">Code</a>
-          </p>
-        </div>
-      </li>
-    </ul>
   </section>
   <section class="edu contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="work-label">contact</h2>
