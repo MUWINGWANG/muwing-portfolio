@@ -103,7 +103,15 @@
     if (p < 1) requestAnimationFrame(frame);
     else if (!done) { done = true; setTimeout(reveal, 220); }     // let the full bar register
   };
-  requestAnimationFrame(frame);
+  // Don't start riding until the bear's pictures are in (first visit, slow network): otherwise the bar would run with no bear on it.
+  const pics = ['assets/bear-ride.webp', 'assets/bear-notes.webp', 'assets/bear-head-mask.webp', 'assets/favicon-192.png'];
+  const loaded = Promise.all(pics.map(u => new Promise(res => {
+    const im = new Image(); im.onload = im.onerror = res; im.src = u;
+    if (im.decode) im.decode().then(res, res);
+  })));
+  Promise.race([loaded, new Promise(r => setTimeout(r, 10000))]).then(() => {
+    ride.classList.add('ready'); last = performance.now(); requestAnimationFrame(frame);
+  });
 
   // ---- reveal ---------------------------------------------------------------------------------------------
   function reveal() {

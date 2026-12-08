@@ -169,9 +169,21 @@ html.intro:not(.intro-reveal){overflow:hidden}
 /* The bear: 8 frames side by side in one image (235×261 each), stepped by intro.js (--fx); --p moves him along the bar. */
 .bear{--fx:0%;--heat:0;--calm:1;position:absolute;left:calc((100% - var(--bw))*var(--p));bottom:calc(29px - var(--bw)*.012);width:var(--bw)}
 .bear-flip{position:relative;transform:scaleX(-1)}
-.bear-sprite,.bear-notes,.bear-flush{background-size:800% 100%;background-repeat:no-repeat;background-position:var(--fx) 0}
+.bear{transition:opacity .3s}
+.ride:not(.ready) .bear{opacity:0}
+.bear-sprite,.bear-flush{background-size:800% 100%;background-repeat:no-repeat;background-position:var(--fx) 0}
 .bear-sprite{width:100%;aspect-ratio:235/261;background-image:url(bear-ride.webp)}
-.bear-notes{position:absolute;inset:0;background-image:url(bear-notes.webp);opacity:var(--calm)}
+.bear-notes{position:absolute;inset:0;opacity:var(--calm);pointer-events:none}
+.note-f{position:absolute;display:block;width:calc(46/235*100%);aspect-ratio:46/44;left:calc((var(--cx) - 23)/235*100%);top:calc((var(--cy) - 22)/261*100%);
+  background:url(bear-notes.webp) calc(var(--i)*50%) 0/300% 100% no-repeat;opacity:0;animation:hum-slow 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.53s)}
+/* Slow humming float: fades in small, drifts up with a lazy sideways sway, fades out at the top. */
+@keyframes hum-slow{
+  0%{opacity:0;transform:translate(0,12px) scale(.65) rotate(-9deg)}
+  18%{opacity:1}
+  50%{opacity:1;transform:translate(var(--wx),-14px) scale(1) rotate(7deg)}
+  82%{opacity:1}
+  100%{opacity:0;transform:translate(calc(var(--wx)*-.5),-34px) scale(1.06) rotate(-7deg)}
+}
 /* Held: the head goes orange-red, strongest on top and fading toward the chin, only inside the head outline (per-frame mask), multiplied so the line art stays black. */
 .bear-flush{position:absolute;inset:0;opacity:var(--heat);mix-blend-mode:multiply;
   background-image:linear-gradient(to bottom,rgba(238,98,56,.96) 10%,rgba(241,118,76,.9) 25%,rgba(246,150,114,.6) 35%,rgba(252,196,172,.2) 43%,rgba(255,215,198,0) 49%);

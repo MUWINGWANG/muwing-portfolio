@@ -34,6 +34,7 @@
       try { seen = sessionStorage.getItem('intro-seen') === '1'; sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
       if (!force && (seen || (nav && nav.type !== 'navigate') || inside || matchMedia('(prefers-reduced-motion: reduce)').matches)) { root.classList.add('returning'); history.scrollRestoration = 'auto'; return; }
       history.scrollRestoration = 'manual'; root.classList.add('intro');
+      ['bear-ride.webp', 'bear-notes.webp', 'bear-head-mask.webp', 'favicon-192.png'].forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/' + f; document.head.appendChild(l); });
       setTimeout(function () { if (!window.__intro) { root.classList.remove('intro'); history.scrollRestoration = 'auto'; } }, 3000);
     })();
   </script>
@@ -49,7 +50,6 @@
         <div class="bear-flip">
           <div class="bear-sprite"></div>
           <div class="bear-flush"></div>
-          <div class="bear-notes"></div>
           <svg class="bear-fx" viewBox="0 0 235 261" aria-hidden="true">
             <g class="whirl" data-whirl transform="translate(70 231)" style="opacity:0">
               <circle r="25" fill="#fffefa" opacity=".95"/>
@@ -62,6 +62,12 @@
             </g>
             <g data-sweat></g>
           </svg>
+        </div>
+        <!-- humming: three notes, unmirrored, float up and fade slowly one after another (they are cut out of the sticker's frames) -->
+        <div class="bear-notes" aria-hidden="true">
+          <i class="note-f" style="--cx:42;--cy:25;--i:0;--wx:6px"></i>
+          <i class="note-f" style="--cx:219.5;--cy:40.5;--i:1;--wx:-7px"></i>
+          <i class="note-f" style="--cx:32;--cy:91.5;--i:2;--wx:5px"></i>
         </div>
       </div>
       <div class="track" data-track><span class="track-fill" data-fill></span></div>
