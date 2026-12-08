@@ -1,6 +1,6 @@
 // Opening preloader: the bear rides his bike along a progress bar from left to right, the title stays put
 // above him and a counter runs 000 → 100. Press and hold anywhere (or hold Space / Enter) and he pedals
-// faster, the bar fills faster. When the bar is full the curtain fades, the headline's words rise out of
+// faster, the bar fills faster, and he flushes red and starts to sweat. When the bar is full the curtain fades, the headline's words rise out of
 // their own masks and the header items drift up one by one (the reveal timings are filipfelbar.com's).
 (() => {
   const root = document.documentElement;
@@ -43,9 +43,31 @@
   // ---- the ride -------------------------------------------------------------------------------------------
   const ride = pre.querySelector('[data-ride]');
   const bear = pre.querySelector('[data-bear]');
-  const head = pre.querySelector('[data-head]');
+  const whirl = pre.querySelector('[data-whirl]');
+  const sweat = pre.querySelector('[data-sweat]');
   const counter = pre.querySelector('[data-preloader-counter]');
-  const wheels = [...pre.querySelectorAll('[data-wheel]')].map(g => ({ g, c: g.dataset.wheel }));
+
+  // The bear is the 8-frame pedalling loop of the sticker (assets/bear-ride.webp, frames side by side; the notes are a
+  // separate sheet so they can fade out, and bear-head-mask.webp holds the head outline of each frame for the flush).
+  const FRAMES = 8, FPS = 14;
+
+  // Sweat flung off the head, in sprite pixels: starts on the head's rim, flies outward, bends down.
+  const HEAD = { x: 108, y: 78, r: 64 };
+  const NS = 'http://www.w3.org/2000/svg';
+  const DROP = 'M0-9C4-3 6 0 6 3.500A6 6 0 0 1-6 3.500C-6 0-4-3 0-9Z';
+  [-168, -146, -124, -102, -80, -58, -36, -14, 8, 172].forEach((deg, k) => {
+    const a = deg * Math.PI / 180, dist = 38 + (k * 7 % 5) * 7;
+    const start = document.createElementNS(NS, 'g');
+    start.setAttribute('transform', `translate(${(HEAD.x + HEAD.r * Math.cos(a)).toFixed(1)} ${(HEAD.y + HEAD.r * Math.sin(a)).toFixed(1)})`);
+    const fly = document.createElementNS(NS, 'g');
+    fly.setAttribute('class', 'fling');
+    fly.style.cssText = `--dx:${(dist * Math.cos(a)).toFixed(1)}px;--dy:${(dist * Math.sin(a)).toFixed(1)}px;--g:${16 + (k % 3) * 6}px;--s:${(.85 + (k % 4) * .12).toFixed(2)};--t:${(.62 + (k % 5) * .07).toFixed(2)}s;animation-delay:${(-k * .083).toFixed(2)}s`;
+    const rot = document.createElementNS(NS, 'g');
+    rot.setAttribute('transform', `rotate(${(deg - 90).toFixed(0)})`);          // the pointed end trails behind the flight
+    const d = document.createElementNS(NS, 'path');
+    d.setAttribute('d', DROP); d.setAttribute('fill', '#9fd9fb'); d.setAttribute('stroke', '#3a8cc2'); d.setAttribute('stroke-width', '2'); d.setAttribute('stroke-linejoin', 'round');
+    rot.append(d); fly.append(rot); start.append(fly); sweat.append(start);
+  });
 
   let held = false;
   const hold = on => { held = on; };
@@ -56,22 +78,21 @@
   addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') hold(false); });
   pre.addEventListener('contextmenu', e => e.preventDefault());
 
-  let p = 0, speed = 1, wheelA = 0, bobA = 0, swayA = 0, stripe = 0, last = performance.now(), done = false;
+  let p = 0, speed = 1, phase = 0, shown = -1, stripe = 0, last = performance.now(), done = false;
   const frame = now => {
     const dt = Math.min((now - last) / 1000, .05); last = now;
     speed += ((held ? BOOST : 1) - speed) * Math.min(dt * 7, 1);  // ease into and out of the boost
     p = Math.min(p + dt * speed / RIDE, 1);
+    const heat = Math.min(Math.max((speed - 1) / (BOOST - 1), 0), 1);   // 0 cruising → 1 flat out
 
-    wheelA += dt * speed * 1.3 * 360;                             // wheel turns ≈ ground covered
-    bobA += dt * speed * 1.4 * 2 * Math.PI;
-    // The art is mirrored to face right, so a clockwise roll is a negative angle in its own coordinates.
-    wheels.forEach(({ g, c }) => g.setAttribute('transform', `rotate(${(-wheelA % 360).toFixed(1)} ${c})`));
-    const bob = Math.sin(bobA * 2) * speed ** .5;                 // a little bounce on the saddle, bigger when pedalling hard
-    bear.style.transform = `translateY(${(-Math.abs(bob) * 1.6).toFixed(2)}px) rotate(${(Math.sin(bobA) * .8 * speed ** .5).toFixed(2)}deg)`;
-
-    // Head: sways side to side and nods, a happy hummer; a little livelier while pedalling hard.
-    swayA += dt * (1 + (speed - 1) * .5) * 2 * Math.PI * .85;
-    head.setAttribute('transform', `translate(0 ${(Math.sin(swayA * 2) * 2).toFixed(2)}) rotate(${(Math.sin(swayA) * 4.5).toFixed(2)} 150 150)`);
+    phase += dt * speed * FPS;                                    // pedals faster when held
+    const i = Math.floor(phase) % FRAMES;
+    if (i !== shown) { shown = i; bear.style.setProperty('--fx', `${(i / (FRAMES - 1)) * 100}%`); }
+    bear.style.setProperty('--heat', heat.toFixed(3));            // head flush: builds as he strains, fades after he lets up
+    bear.style.setProperty('--calm', Math.max(1 - heat * 2.5, 0).toFixed(3));   // the notes go quiet once he's really pushing
+    const spin = Math.min(Math.max((heat - .4) / .4, 0), 1);      // feet blur into a spinning circle
+    whirl.style.opacity = spin.toFixed(2);
+    pre.classList.toggle('hot', heat > .55);                      // sweat only flies while he's flat out
 
     stripe = (stripe + dt * speed * 26) % 34;                     // the bar's stripes slide along with the ride
     ride.style.setProperty('--o', stripe.toFixed(2));

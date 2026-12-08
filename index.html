@@ -42,24 +42,28 @@
   <div class="preloader" data-preloader aria-hidden="true">
     <p class="preloader-title" data-preloader-title>muwing portfolio</p>
     <div class="ride" data-ride>
-      <svg class="bear" data-bear viewBox="0 0 286 337" width="116" height="137" overflow="visible" focusable="false">
-        <g class="speedlines" fill="none" stroke="#202020" stroke-width="7" stroke-linecap="round">
-          <path d="M-20 130h-70M-36 190h-80M-20 250h-56"/>
-        </g>
-        <!-- generated art, split into body and head (assets/bear-*.webp); the spokes spin behind the body, the head sways on its own -->
-        <g transform="translate(286 0) scale(-1 1)">
-          <g data-wheel="55.5 282"><circle cx="55.5" cy="282" r="33" fill="#fbfbfa"/><path d="M55.500 252V312M29.500 267L81.500 297M29.500 297L81.500 267" stroke="#161616" stroke-width="4.200" stroke-linecap="round"/><circle cx="55.500" cy="282" r="4.500" fill="#161616"/></g>
-          <g data-wheel="238 286"><circle cx="238" cy="286" r="28" fill="#fbfbfa"/><path d="M238 262V310M217 274L259 298M217 298L259 274" stroke="#161616" stroke-width="4.200" stroke-linecap="round"/><circle cx="238" cy="286" r="4.500" fill="#161616"/></g>
-          <image href="assets/bear-body.webp" width="286" height="337"/>
-          <g data-head>
-            <image href="assets/bear-head.webp" width="286" height="337"/>
-          </g>
-        </g>
-        <!-- humming: notes keep floating up out of the bear's face, one after another -->
-        <g transform="translate(206 52)"><g class="note" style="--dx:30px;--w:9px;animation-delay:0s"><ellipse rx="11" ry="8.500" transform="rotate(-20)" fill="#202020"/><path d="M10 -2V-40l22 9" fill="none" stroke="#202020" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-        <g transform="translate(168 30)"><g class="note" style="--dx:-6px;--w:8px;animation-delay:-.9s"><ellipse rx="10" ry="7.500" transform="rotate(-20)" fill="#202020"/><ellipse cx="26" cy="-6" rx="10" ry="7.500" transform="rotate(-20 26 -6)" fill="#202020"/><path d="M9 -2V-38M35 -8V-44M9 -38l26-6" fill="none" stroke="#202020" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-        <g transform="translate(232 84)"><g class="note" style="--dx:22px;--w:7px;animation-delay:-1.8s"><ellipse rx="9" ry="7" transform="rotate(-20)" fill="#202020"/><path d="M8 -2V-34l19 8" fill="none" stroke="#202020" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-      </svg>
+      <div class="bear" data-bear>
+        <svg class="speedlines" viewBox="0 0 80 90" width="80" height="90" fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M70 22H20M78 46H8M66 70H26"/></svg>
+        <!-- the sticker's 8-frame pedalling loop (assets/bear-ride.webp), mirrored so he rides to the right. Held: the head flushes orange-red
+             (gradient through bear-head-mask.webp), the notes fade out, his feet blur into a spinning circle and sweat flies off. -->
+        <div class="bear-flip">
+          <div class="bear-sprite"></div>
+          <div class="bear-flush"></div>
+          <div class="bear-notes"></div>
+          <svg class="bear-fx" viewBox="0 0 235 261" aria-hidden="true">
+            <g class="whirl" data-whirl transform="translate(70 231)" style="opacity:0">
+              <circle r="25" fill="#fffefa" opacity=".95"/>
+              <circle r="17" fill="none" stroke="#202020" stroke-opacity=".14" stroke-width="12"/>
+              <g class="whirl-spin">
+                <path d="M-17 0A17 17 0 0 1 0-17M17 0A17 17 0 0 1 0 17" fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="17" cy="0" rx="8.500" ry="5.500" fill="#fffefa" stroke="#202020" stroke-width="3"/>
+                <ellipse cx="-17" cy="0" rx="8.500" ry="5.500" fill="#fffefa" stroke="#202020" stroke-width="3"/>
+              </g>
+            </g>
+            <g data-sweat></g>
+          </svg>
+        </div>
+      </div>
       <div class="track" data-track><span class="track-fill" data-fill></span></div>
     </div>
     <p class="preloader-counter" data-preloader-counter>000</p>
