@@ -94,7 +94,7 @@
     whirl.style.opacity = spin.toFixed(2);
     pre.classList.toggle('hot', heat > .55);                      // sweat only flies while he's flat out
 
-    stripe = (stripe + dt * speed * 26) % 34;                     // the bar's stripes slide along with the ride
+    stripe = (stripe + dt * speed * 38) % 52;                     // the bar's stripes slide along with the ride
     ride.style.setProperty('--o', stripe.toFixed(2));
     ride.style.setProperty('--p', p.toFixed(4));
     counter.textContent = String(Math.round(p * 100)).padStart(3, '0');
