@@ -146,10 +146,28 @@ html.js [data-reveal]{opacity:0}
 
 /* Opening counter (filipfelbar.com's preloader): assets/intro.js drives it; hidden unless html.intro. */
 .preloader{display:none}
-html.intro .preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:var(--paper);text-align:center;font-weight:600}
+html.intro .preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:var(--paper);text-align:center;font-weight:600;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer}
 html.intro:not(.intro-reveal){overflow:hidden}
-.preloader-title{font-size:clamp(17px,1.82vw,24px);line-height:1.2;letter-spacing:-.03em}
-.preloader-counter{font-size:clamp(13px,1.34vw,18px);line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.preloader-title{font-size:clamp(30px,4vw,54px);line-height:1.1;letter-spacing:-.04em;margin-bottom:clamp(6px,1.5vh,16px)}
+.preloader-counter{font-size:clamp(18px,1.9vw,26px);line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.preloader-hint{font-size:clamp(13px,1.1vw,15px);font-weight:500;color:var(--muted);letter-spacing:-.01em}
+/* Bear rides the bar left → right; --p (0–1) is set by intro.js; the fill shows p of the track, the bear sits at p × (track − bear). */
+.ride{--bw:clamp(84px,11vw,120px);--p:0;--o:0;position:relative;width:min(560px,80vw);padding-top:calc(var(--bw)*1.5)}
+.track{position:relative;height:16px;border-radius:999px;background:#f6f2e9;box-shadow:inset 0 0 0 1.5px #e8e1d2;overflow:hidden}
+.track-fill{position:absolute;inset:0;border-radius:999px;clip-path:inset(0 calc((1 - var(--p))*100%) 0 0 round 999px);
+  background:linear-gradient(135deg,#e7b48e 25%,#fffaf3 25% 50%,#e7b48e 50% 75%,#fffaf3 75%) calc(var(--o)*1px) 0/34px 34px}
+.bear{position:absolute;left:calc((100% - var(--bw))*var(--p));bottom:calc(15px - var(--bw)*.028);width:var(--bw);height:auto;transform-origin:50% 100%;will-change:transform}
+.speedlines{opacity:0;transition:opacity .15s}
+.preloader.boost .speedlines{opacity:.35}
+/* Humming notes: each pops up small, drifts upward in a lazy zig-zag, grows a little and fades. */
+.note{transform-box:fill-box;transform-origin:center;opacity:0;animation:hum 2.7s ease-out infinite}
+@keyframes hum{
+  0%{opacity:0;transform:translate(0,12px) scale(.5) rotate(-10deg)}
+  15%{opacity:1}
+  33%{transform:translate(calc(var(--dx)*.3 + var(--w)),-26px) scale(.9) rotate(8deg)}
+  66%{opacity:1;transform:translate(calc(var(--dx)*.65 - var(--w)),-52px) scale(1.05) rotate(-8deg)}
+  100%{opacity:0;transform:translate(var(--dx),-78px) scale(1.15) rotate(10deg)}
+}
 .mask{display:inline-block;overflow:clip;padding:0 .08em .14em;margin:0 -.08em -.14em}
 .mask>span{display:inline-block;white-space:pre}
 
