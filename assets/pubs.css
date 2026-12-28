@@ -3,7 +3,7 @@
 /* Without the headline the header no longer reserves its height; the profile follows after one gap. */
 .stage{min-height:0}
 /* Keep the profile card readable within the existing text column and phone width. */
-.github-activity{width:100%;max-width:700px;margin:32px 0 0}
+.github-activity{width:100%;max-width:700px;margin:28px 0 32px}
 .github-activity figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px;color:var(--muted);font-size:13px;line-height:1.5}
 .github-activity figcaption a{text-decoration:none;white-space:nowrap}
 .github-activity-card{display:block;border-radius:5px;overflow:hidden;background:#0d1117}
