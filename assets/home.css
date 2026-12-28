@@ -256,6 +256,8 @@ html.intro:not(.intro-reveal){overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* REM Lab shares the project-card typography and facts layout. */
+.work-lab-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(12px,1.3vw,22px)}
+.work-lab-type{padding:.35em .8em;border-radius:99px;background:#eaf0fb;color:#354e80;font-size:clamp(12px,1vw,15px);font-weight:600;line-height:1.45;white-space:nowrap}
 .work-lab .work-points{grid-template-columns:repeat(3,minmax(0,1fr))}
 .work-lab-name{margin:0;color:var(--muted);font-size:clamp(11px,1vw,14px);font-weight:500;line-height:1.5}
 @media(max-width:380px){.work-lab .work-points{grid-template-columns:1fr 1fr}}
