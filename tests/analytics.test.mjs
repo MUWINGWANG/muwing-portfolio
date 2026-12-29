@@ -1,8 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import analytics from '../assets/analytics.js';
 
 const { parseDevice, coordinates, scrollDepth, activeClock, trackingPolicy, validClarityId, start } = analytics;
+
+test('portfolio loads the tracker once and assigns every v1 key to a single link or button', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const name of ['analytics-endpoint', 'clarity-project-id']) {
+    assert.equal(html.split(`<meta name="${name}"`).length - 1, 1);
+  }
+  assert.equal(html.match(/src="assets\/analytics\.js"/g)?.length, 1);
+  assert.match(html, /<script defer src="assets\/analytics\.js"><\/script>/);
+  const expected = [
+    'header.home', 'header.alice', 'header.rem_lab', 'header.publications', 'header.github_more', 'header.email', 'header.github',
+    'profile.github_link', 'profile.github_card', 'profile.publications_link', 'profile.email',
+    'pub.stm.thumb', 'pub.stm.title', 'pub.stm.arxiv', 'pub.stm.pdf', 'pub.stm.project', 'pub.stm.code',
+    'pub.ripple.thumb', 'pub.ripple.title', 'pub.ripple.arxiv', 'pub.ripple.pdf', 'pub.ripple.demo', 'pub.ripple.code',
+    'alice.zoom', 'alice.prev', 'alice.next', 'alice.try_web', 'alice.site',
+    'alice.hour.0730', 'alice.hour.1400', 'alice.hour.1830', 'alice.hour.2015', 'alice.hour.2300',
+    'rem_lab.card', 'work.more_github', 'contact.email', 'contact.github', 'contact.alice', 'footer.github', 'footer.back_top',
+  ];
+  const keys = [...html.matchAll(/<(?:a|button)\s[^>]*?\bdata-track="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(keys.sort(), expected.sort());
+});
 
 test('UA precedence distinguishes embedded browsers, desktop-mode iPads and touch laptops', () => {
   const cases = [
