@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Muwing · AI Full-Stack Developer</title>
   <meta name="description" content="Muwing，AI Agent 全栈开发者，米羊科技 Alice 团队成员，专注于 AI Agent 产品、全栈开发、生成式视觉与部署。" />
+  <meta name="analytics-endpoint" content="https://analytics.muwingwang.com" />
+  <meta name="clarity-project-id" content="" />
   <meta name="theme-color" content="#f6f4ef" />
   <link rel="icon" href="favicon.ico?v=3" sizes="any" />
   <link rel="icon" href="assets/favicon-32.png?v=3" type="image/png" sizes="32x32" />
@@ -80,7 +82,7 @@
   <div class="stage" id="top">
   <header class="site-header" aria-label="页眉">
     <div class="header-cell header-identity">
-      <a class="site-name" href="index.html" aria-label="Muwing 个人主页">Muwing</a>
+      <a class="site-name" href="index.html" aria-label="Muwing 个人主页" data-track="header.home">Muwing</a>
       <p>AI full-stack developer<br /><em>&amp; Alice builder</em></p>
     </div>
     <div class="header-cell header-specialities">
@@ -94,15 +96,15 @@
     </div>
     <div class="header-cell header-work">
       <p class="header-label">selected work</p>
-      <a href="https://alice.fans/" target="_blank" rel="noopener">Alice Agent</a>
-      <a href="#rem-lab">REM Lab</a>
-      <a href="#research">Publications</a>
-      <a href="https://github.com/MUWINGWANG">More on GitHub</a>
+      <a href="https://alice.fans/" target="_blank" rel="noopener" data-track="header.alice">Alice Agent</a>
+      <a href="#rem-lab" data-track="header.rem_lab">REM Lab</a>
+      <a href="#research" data-track="header.publications">Publications</a>
+      <a href="https://github.com/MUWINGWANG" data-track="header.github_more">More on GitHub</a>
     </div>
     <nav class="header-cell header-contact" aria-label="联系与社交链接">
       <p class="header-label">contact me</p>
-      <a href="mailto:muwingwong@163.com">Email</a>
-      <a href="https://github.com/MUWINGWANG">GitHub</a>
+      <a href="mailto:muwingwong@163.com" data-track="header.email">Email</a>
+      <a href="https://github.com/MUWINGWANG" data-track="header.github">GitHub</a>
     </nav>
   </header>
   <main id="main" class="hero" aria-labelledby="name">
@@ -112,14 +114,14 @@
       <div class="personal-bio-copy">
         <p class="personal-bio-lead">Muwing，AI Agent 全栈开发者，米羊科技（上海）Alice 团队成员，开源团体组织 REM Lab（Resonance · Embodiment · Musicality）研究协作者。主要从事 AI Agent 产品、智能应用系统与生成式视觉的研究与开发。</p>
         <figure class="github-activity">
-          <figcaption>GitHub activity <a href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">查看 GitHub <span aria-hidden="true">↗</span></a></figcaption>
-          <a class="github-activity-card" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener" aria-label="查看 Muwing 的 GitHub 主页与贡献记录">
+          <figcaption>GitHub activity <a href="https://github.com/MUWINGWANG" target="_blank" rel="noopener" data-track="profile.github_link">查看 GitHub <span aria-hidden="true">↗</span></a></figcaption>
+          <a class="github-activity-card" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener" aria-label="查看 Muwing 的 GitHub 主页与贡献记录" data-track="profile.github_card">
             <img src="assets/github-profile.svg" data-github-card data-github-src="https://raw.githubusercontent.com/MUWINGWANG/MUWINGWANG/main/profile-summary-card-output/github_dark/0-profile-details.svg" alt="Muwing 的 GitHub 贡献统计：过去一年的贡献趋势、公开仓库数量与加入时间" width="700" height="200" loading="lazy" decoding="async" />
           </a>
         </figure>
         <p>在应用开发方面，参与桌面 AI 助理 Alice 的全栈开发，负责前端交互、后端服务与数据同步等模块的设计、实现与上线，并参与模型网关与线上稳定性建设。</p>
-        <p>在研究方面，围绕生成式图像的后处理与质量修复开展工作，已发布两篇 arXiv 论文，详见下方 <a href="#research">publications</a>。同时参与开源团体组织 REM Lab 的研究与开发，参与 Live2D 角色建模与动态表达方向的素材构建与实验验证。</p>
-        <p>目前就读于天津大学，课题组方向为电磁层析成像（EMT），参与 8 线圈 EMT 系统的 FPGA 硬件与信号链路开发。欢迎围绕 AI Agent 产品、生成式视觉与工程落地开展交流与合作，联系邮箱 <a href="mailto:muwingwong@163.com">muwingwong@163.com</a>。</p>
+        <p>在研究方面，围绕生成式图像的后处理与质量修复开展工作，已发布两篇 arXiv 论文，详见下方 <a href="#research" data-track="profile.publications_link">publications</a>。同时参与开源团体组织 REM Lab 的研究与开发，参与 Live2D 角色建模与动态表达方向的素材构建与实验验证。</p>
+        <p>目前就读于天津大学，课题组方向为电磁层析成像（EMT），参与 8 线圈 EMT 系统的 FPGA 硬件与信号链路开发。欢迎围绕 AI Agent 产品、生成式视觉与工程落地开展交流与合作，联系邮箱 <a href="mailto:muwingwong@163.com" data-track="profile.email">muwingwong@163.com</a>。</p>
       </div>
     </section>
   </main>
@@ -128,37 +130,37 @@
     <h2 id="research-title" class="work-label">publications</h2>
     <ul class="pub-list">
       <li class="pub-card" data-reveal>
-        <a class="pub-thumb" href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-thumb" href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-track="pub.stm.thumb">
           <img src="assets/papers/stm-teaser.webp" alt="" width="1000" height="352" />
         </a>
         <div class="pub-body">
-          <h3><a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" lang="en">Synthetic Triangulation Matting for Translucent Color-Key Assets</a></h3>
+          <h3><a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" lang="en" data-track="pub.stm.title">Synthetic Triangulation Matting for Translucent Color-Key Assets</a></h3>
           <p class="pub-venue"><span>arXiv preprint, 2026</span><span>第一作者</span></p>
           <p class="pub-authors" lang="en"><b>Muting Wang</b>, Yicheng Xu, Jiayin Chen</p>
           <p class="pub-sum">用图像编辑模型生成两张换底视图，联合求解前景与透明度，解决薄纱、玻璃等半透明素材的单屏抠图问题。</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://arxiv.org/pdf/2612.02063" target="_blank" rel="noopener">PDF</a>
-            <a href="https://miyang-ai.github.io/synthetic-triangulation-matting/" target="_blank" rel="noopener">Project Page</a>
-            <a href="https://github.com/miyang-ai/synthetic-triangulation-matting" target="_blank" rel="noopener">Code</a>
+            <a href="https://arxiv.org/abs/2612.02063" target="_blank" rel="noopener" data-track="pub.stm.arxiv">arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.02063" target="_blank" rel="noopener" data-track="pub.stm.pdf">PDF</a>
+            <a href="https://miyang-ai.github.io/synthetic-triangulation-matting/" target="_blank" rel="noopener" data-track="pub.stm.project">Project Page</a>
+            <a href="https://github.com/miyang-ai/synthetic-triangulation-matting" target="_blank" rel="noopener" data-track="pub.stm.code">Code</a>
           </p>
         </div>
       </li>
       <li class="pub-card" data-reveal>
-        <a class="pub-thumb pub-compare" href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-thumb pub-compare" href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-track="pub.ripple.thumb">
           <img src="assets/papers/ripple-compare.webp" alt="" width="800" height="500" />
           <span>before</span><span>after</span>
         </a>
         <div class="pub-body">
-          <h3><a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" lang="en">Mi-Ripple: Restoring Images Degraded by Iterative AI Editing</a></h3>
+          <h3><a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" lang="en" data-track="pub.ripple.title">Mi-Ripple: Restoring Images Degraded by Iterative AI Editing</a></h3>
           <p class="pub-venue"><span>arXiv preprint, 2026</span></p>
           <p class="pub-authors" lang="en">Jiayin Chen, Yicheng Xu, <b>Muting Wang</b></p>
           <p class="pub-sum">针对 AI 图片多轮编辑后出现的网格与颗粒状“数字波纹”，先诊断伪影类型，再做选择性频域滤除或参考图重生成。</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://arxiv.org/pdf/2609.11317" target="_blank" rel="noopener">PDF</a>
-            <a href="https://lab.miyang.cn/ripple/" target="_blank" rel="noopener">Demo</a>
-            <a href="https://github.com/miyang-ai/Mi-Ripple" target="_blank" rel="noopener">Code</a>
+            <a href="https://arxiv.org/abs/2609.11317" target="_blank" rel="noopener" data-track="pub.ripple.arxiv">arXiv</a>
+            <a href="https://arxiv.org/pdf/2609.11317" target="_blank" rel="noopener" data-track="pub.ripple.pdf">PDF</a>
+            <a href="https://lab.miyang.cn/ripple/" target="_blank" rel="noopener" data-track="pub.ripple.demo">Demo</a>
+            <a href="https://github.com/miyang-ai/Mi-Ripple" target="_blank" rel="noopener" data-track="pub.ripple.code">Code</a>
           </p>
         </div>
       </li>
@@ -178,7 +180,7 @@
 
       <figure class="alice-day" aria-label="Alice 的一天">
         <div class="alice-scene">
-          <a class="alice-zoom" href="assets/alice/evening.webp" aria-label="放大查看插画">
+          <a class="alice-zoom" href="assets/alice/evening.webp" aria-label="放大查看插画" data-track="alice.zoom">
             <img class="alice-photo" src="assets/alice/evening.webp" width="1536" height="1024" alt="晚霞照进阁楼，白艾莉坐在书桌前，手边放着笔记本电脑和一杯茶" loading="lazy" />
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
           </a>
@@ -187,24 +189,24 @@
             <p>晚霞都照到键盘上了。你下班了吗？</p>
           </div>
           <div class="alice-arrows" hidden>
-            <button type="button" data-step="-1" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-            <button type="button" data-step="1" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" data-step="-1" aria-label="上一张" data-track="alice.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" data-step="1" aria-label="下一张" data-track="alice.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </div>
         </div>
         <figcaption class="alice-hours">
-          <a href="assets/alice/morning.webp" data-line="面包刚出炉，给你留了最酥的那一块。">
+          <a href="assets/alice/morning.webp" data-line="面包刚出炉，给你留了最酥的那一块。" data-track="alice.hour.0730">
             <img src="assets/alice/morning.webp" alt="清晨，白艾莉从烤箱里端出一盘面包" loading="lazy" /><time>07:30</time>
           </a>
-          <a href="assets/alice/coffee.webp" data-line="老位置，靠窗。今天的阳光刚刚好。">
+          <a href="assets/alice/coffee.webp" data-line="老位置，靠窗。今天的阳光刚刚好。" data-track="alice.hour.1400">
             <img src="assets/alice/coffee.webp" alt="白艾莉坐在咖啡馆窗边，望着树影斑驳的街道" loading="lazy" /><time>14:00</time>
           </a>
-          <a href="assets/alice/evening.webp" data-line="晚霞都照到键盘上了。你下班了吗？" aria-current="true">
+          <a href="assets/alice/evening.webp" data-line="晚霞都照到键盘上了。你下班了吗？" aria-current="true" data-track="alice.hour.1830">
             <img src="assets/alice/evening.webp" alt="晚霞照进阁楼，白艾莉坐在书桌前，手边放着笔记本电脑和一杯茶" loading="lazy" /><time>18:30</time>
           </a>
-          <a href="assets/alice/friends.webp" data-line="刚和朋友聊起你，正想给你发消息呢。">
+          <a href="assets/alice/friends.webp" data-line="刚和朋友聊起你，正想给你发消息呢。" data-track="alice.hour.2015">
             <img src="assets/alice/friends.webp" alt="街灯亮起，白艾莉和两位朋友围坐在咖啡桌边聊天" loading="lazy" /><time>20:15</time>
           </a>
-          <a href="assets/alice/bedtime.webp" data-line="还没睡呀。那就再陪你聊五分钟。">
+          <a href="assets/alice/bedtime.webp" data-line="还没睡呀。那就再陪你聊五分钟。" data-track="alice.hour.2300">
             <img src="assets/alice/bedtime.webp" alt="深夜的阁楼里亮着一盏暖灯，白艾莉坐在床边" loading="lazy" /><time>23:00</time>
           </a>
         </figcaption>
@@ -213,8 +215,8 @@
       <div class="alice-copy">
         <p class="work-desc">活在真实时间线里的 AI 朋友。她有自己的日子，也把你放在心上；闲时陪你说话，有事时也能帮你办妥。</p>
         <div class="alice-links">
-          <a href="https://alice.fans/app/" class="work-try" target="_blank" rel="noopener">体验网页版 <span aria-hidden="true">↗</span></a>
-          <a href="https://alice.fans/" target="_blank" rel="noopener">项目官网 <span aria-hidden="true">↗</span></a>
+          <a href="https://alice.fans/app/" class="work-try" target="_blank" rel="noopener" data-track="alice.try_web">体验网页版 <span aria-hidden="true">↗</span></a>
+          <a href="https://alice.fans/" target="_blank" rel="noopener" data-track="alice.site">项目官网 <span aria-hidden="true">↗</span></a>
         </div>
         <ul class="alice-notes">
           <li><b>懂你</b><span>记住你的偏好、边界和在意的事。</span></li>
@@ -228,7 +230,7 @@
         </dl>
       </div>
     </article><!-- /work-alice -->
-    <a class="work-item work-lab" id="rem-lab" href="https://muwingwang.com/lab/rem-lab" target="_blank" rel="noopener" data-reveal>
+    <a class="work-item work-lab" id="rem-lab" href="https://muwingwang.com/lab/rem-lab" target="_blank" rel="noopener" data-reveal data-track="rem_lab.card">
       <div class="work-asset lab-flat">
         <img src="assets/rem-cover/rem-lab-cover.webp" alt="REM Lab：冬装蕾姆手持横屏手机，屏幕右下角展示小蕾姆直播形象、戴耳机的角色语音交流、四人演唱场景的三段斜切拼贴" width="960" height="960" />
       </div>
@@ -250,24 +252,25 @@
         <span class="work-more">查看 REM Lab 课题组 ↗</span>
       </div>
     </a><!-- /lab-item -->
-    <a class="work-github" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">More projects on GitHub <span aria-hidden="true">↗</span></a>
+    <a class="work-github" href="https://github.com/MUWINGWANG" target="_blank" rel="noopener" data-track="work.more_github">More projects on GitHub <span aria-hidden="true">↗</span></a>
   </section>
   <section class="edu contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="work-label">contact</h2>
     <div class="contact-body" data-reveal>
       <p class="contact-lead">欢迎围绕 AI Agent 产品、生成式视觉与工程落地交流合作，欢迎邮件联系。</p>
-      <a class="contact-mail" href="mailto:muwingwong@163.com">muwingwong@163.com <span aria-hidden="true">↗</span></a>
+      <a class="contact-mail" href="mailto:muwingwong@163.com" data-track="contact.email">muwingwong@163.com <span aria-hidden="true">↗</span></a>
       <dl class="contact-list">
-        <div><dt>GitHub</dt><dd><a href="https://github.com/MUWINGWANG" target="_blank" rel="noopener">github.com/MUWINGWANG <span aria-hidden="true">↗</span></a></dd></div>
-        <div><dt>Alice</dt><dd><a href="https://alice.fans/" target="_blank" rel="noopener">alice.fans <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/MUWINGWANG" target="_blank" rel="noopener" data-track="contact.github">github.com/MUWINGWANG <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Alice</dt><dd><a href="https://alice.fans/" target="_blank" rel="noopener" data-track="contact.alice">alice.fans <span aria-hidden="true">↗</span></a></dd></div>
         <div><dt>所在地</dt><dd>上海 · 天津</dd></div>
       </dl>
     </div>
   </section>
-  <footer class="site-footer wrap"><span>© 2026 Muwing</span><a href="https://github.com/MUWINGWANG">MUWINGWANG <span aria-hidden="true">↗</span></a><a href="#top">回到顶部 ↑</a></footer>
+  <footer class="site-footer wrap"><span>© 2026 Muwing</span><a href="https://github.com/MUWINGWANG" data-track="footer.github">MUWINGWANG <span aria-hidden="true">↗</span></a><a href="#top" data-track="footer.back_top">回到顶部 ↑</a></footer>
   <script src="assets/intro.js"></script>
   <script src="assets/work.js"></script>
   <script src="assets/alice.js"></script>
   <script src="assets/github-profile.js"></script>
+  <script defer src="assets/analytics.js"></script>
 </body>
 </html>
